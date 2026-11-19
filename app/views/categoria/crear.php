@@ -4,5 +4,4 @@
     <input type="text" name="nombre">
 
     <button type="submit">Guardar</button>
-
 </form>

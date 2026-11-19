@@ -1,7 +1,5 @@
 <?php
-
 require_once __DIR__ . "/../models/usuario.php";
-require_once __DIR__ . "/../models/Rol.php";
 
 class usuarioController
 {
@@ -9,35 +7,62 @@ class usuarioController
     {
         $usuarioModel = new Usuario();
 
-        $usuarios = $usuarioModel->getAll();
+        try {
+            $usuarios = $usuarioModel->getAll();
+        } catch (PDOException $e) {
+            echo "Error: " . $e->getMessage();
+            $usuarios = [];
+        }
 
         require_once __DIR__ . "/../views/usuario/index.php";
     }
 
     public function crear()
     {
-        $rolModel = new Rol();
-
-        $roles = $rolModel->getAll();
-
         require_once __DIR__ . "/../views/usuario/crear.php";
     }
 
     public function guardar()
     {
-        $usuarioModel = new Usuario();
+        $nombre = $_POST['nombre'];
+        $correo = $_POST['correo'];
+        $contrasena = $_POST['contrasena'];
+        $id_rol = $_POST['id_rol'];
 
-        $usuarioModel->guardar(
-            $_POST['nombre'],
-            $_POST['apellido'],
-            $_POST['correo'],
-            $_POST['contrasena'],
-            $_POST['telefono'],
-            $_POST['direccion'],
-            $_POST['id_rol']
-        );
+        $usuario = new Usuario();
+        $resultado = $usuario->guardar($nombre, $correo, $contrasena, $id_rol);
+        if ($resultado) {
+            echo "Usuario guardado correctamente";
+            $this->index();
+        } else {
+            echo "No se puede guardar el usuario";
+        }
+    }
 
-        header("Location: /Todo_Expres/public/usuario");
-        exit;
+    public function editar()
+    {
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        $modeloUsuario = new Usuario();
+        $usuario = $modeloUsuario->getById($id);
+
+        require_once __DIR__ . "/../views/usuario/editar.php";
+    }
+
+    public function actualizar()
+    {
+        $id = filter_input(INPUT_POST, 'id_usuario', FILTER_VALIDATE_INT);
+        $nombre = $_POST['nombre'];
+        $correo = $_POST['correo'];
+        $contrasena = $_POST['contrasena'];
+        $id_rol = $_POST['id_rol'];
+
+        $usuario = new Usuario();
+        $resultado = $usuario->actualizar($id, $nombre, $correo, $contrasena, $id_rol);
+        if ($resultado) {
+            echo "Usuario actualizado correctamente";
+            $this->index();
+        } else {
+            echo "No se puede actualizar el usuario";
+        }
     }
 }

@@ -1,20 +1,17 @@
-
 <?php
-
-require_once __DIR__ . "/../models/DetallePedido.php";
+require_once __DIR__ . "/../models/detallePedido.php";
 
 class detallePedidoController
 {
-    private $detallePedido;
-
-    public function __construct()
-    {
-        $this->detallePedido = new DetallePedido();
-    }
-
     public function index()
     {
-        $detalles = $this->detallePedido->getAll();
+        $detallePedidoModel = new DetallePedido();
+
+        try {
+            $detallePedidos = $detallePedidoModel->getAll();
+        } catch (PDOException) {
+            echo "Se encontraron errores";
+        }
 
         require_once __DIR__ . "/../views/detallePedido/index.php";
     }
@@ -26,89 +23,47 @@ class detallePedidoController
 
     public function guardar()
     {
-        if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $cantidad = $_POST["cantidad"] ?? 0;
-            $precio_unitario = $_POST["precio_unitario"] ?? 0;
-            $id_pedido = $_POST["id_pedido"] ?? "";
-            $id_producto = $_POST["id_producto"] ?? "";
+        $id_pedido = $_POST['id_pedido'];
+        $id_producto = $_POST['id_producto'];
+        $cantidad = $_POST['cantidad'];
+        $precio_unitario = $_POST['precio_unitario'];
+        $subtotal = $_POST['subtotal'];
 
-            if (
-                !is_numeric($cantidad) ||
-                $cantidad <= 0 ||
-                !is_numeric($precio_unitario) ||
-                $precio_unitario < 0 ||
-                $id_pedido === "" ||
-                $id_producto === ""
-            ) {
-                die("Error: revisa los datos del detalle de pedido.");
-            }
-
-            $subtotal = $cantidad * $precio_unitario;
-
-            $resultado = $this->detallePedido->guardar(
-                $cantidad,
-                $precio_unitario,
-                $subtotal,
-                $id_pedido,
-                $id_producto
-            );
-
-            if ($resultado) {
-                header("Location: /Todo_Expres/public/detallePedido");
-                exit;
-            }
-
-            die("Error al guardar el detalle del pedido.");
+        $detallePedido = new DetallePedido();
+        $resultado = $detallePedido->guardar($id_pedido, $id_producto, $cantidad, $precio_unitario, $subtotal);
+        if ($resultado) {
+            echo "Detalle de pedido guardado correctamente";
+            $this->index();
+        } else {
+            echo "No se puede guardar el detalle de pedido";
         }
     }
 
-    public function editar($id)
+    public function editar()
     {
-        $detalle = $this->detallePedido->getById($id);
-
-        if (!$detalle) {
-            die("Detalle de pedido no encontrado.");
-        }
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        $modeloDetallePedido = new DetallePedido();
+        $detallePedido = $modeloDetallePedido->getById($id);
 
         require_once __DIR__ . "/../views/detallePedido/editar.php";
     }
 
-    public function actualizar($id)
+    public function actualizar()
     {
-        if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $cantidad = $_POST["cantidad"] ?? 0;
-            $precio_unitario = $_POST["precio_unitario"] ?? 0;
-            $id_pedido = $_POST["id_pedido"] ?? "";
-            $id_producto = $_POST["id_producto"] ?? "";
+        $id = filter_input(INPUT_POST, 'id_detalle_pedido', FILTER_VALIDATE_INT);
+        $id_pedido = $_POST['id_pedido'];
+        $id_producto = $_POST['id_producto'];
+        $cantidad = $_POST['cantidad'];
+        $precio_unitario = $_POST['precio_unitario'];
+        $subtotal = $_POST['subtotal'];
 
-            if (
-                !is_numeric($cantidad) ||
-                $cantidad <= 0 ||
-                !is_numeric($precio_unitario) ||
-                $precio_unitario < 0 ||
-                $id_pedido === "" ||
-                $id_producto === ""
-            ) {
-                die("Error: revisa los datos del detalle de pedido.");
-            }
-
-            $subtotal = $cantidad * $precio_unitario;
-
-            $resultado = $this->detallePedido->actualizar(
-                $id,
-                $cantidad,
-                $precio_unitario,
-                $subtotal,
-                $id_pedido,
-                $id_producto
-            );
-
-            if ($resultado) {
-                header("Location: /Todo_Expres/public/detallePedido");
-                exit;
-            }
-
-            die("Error al actualizar el detalle del pedido.");
+        $detallePedido = new DetallePedido();
+        $resultado = $detallePedido->actualizar($id, $id_pedido, $id_producto, $cantidad, $precio_unitario, $subtotal);
+        if ($resultado) {
+            echo "Detalle de pedido actualizado correctamente";
+            $this->index();
+        } else {
+            echo "No se puede actualizar el detalle de pedido";
         }
     }
 }

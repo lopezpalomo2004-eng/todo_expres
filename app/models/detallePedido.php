@@ -1,6 +1,4 @@
-
 <?php
-
 require_once __DIR__ . "/../../config/Database.php";
 
 class DetallePedido
@@ -15,72 +13,66 @@ class DetallePedido
 
     public function getAll()
     {
-        $sql = "SELECT * FROM detalle_pedido";
+        $sql = "SELECT
+                d.id_detalle,
+                d.cantidad,
+                d.precio_unitario,
+                d.subtotal,
+                d.id_pedido,
+                p.nombre AS producto
+                FROM detalle_pedido d
+                JOIN producto p ON d.id_producto = p.id_producto";
+        $consulta = $this->connection->query($sql);
+        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+                    
+    }
 
-        $stmt = $this->connection->prepare($sql);
-        $stmt->execute();
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    public function guardar($id_pedido, $id_producto, $cantidad, $precio_unitario, $subtotal)
+    {
+        try {
+            $sql = "INSERT INTO detalle_pedido (id_pedido, id_producto, cantidad, precio_unitario, subtotal)
+                    VALUES (:id_pedido, :id_producto, :cantidad, :precio_unitario, :subtotal)";
+            $consulta = $this->connection->prepare($sql);
+            $consulta->bindParam(":id_pedido", $id_pedido);
+            $consulta->bindParam(":id_producto", $id_producto);
+            $consulta->bindParam(":cantidad", $cantidad);
+            $consulta->bindParam(":precio_unitario", $precio_unitario);
+            $consulta->bindParam(":subtotal", $subtotal);
+            return $consulta->execute();
+        } catch (PDOException $e) {
+            echo "Error al guardar: " . $e->getMessage();
+        }
     }
 
     public function getById($id)
     {
-        $sql = "SELECT * FROM detalle_pedido WHERE id_detalle = ?";
-
-        $stmt = $this->connection->prepare($sql);
-        $stmt->execute([$id]);
-
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        $sql = "SELECT * FROM detalle_pedido WHERE id_detalle = :id";
+        $consulta = $this->connection->prepare($sql);
+        $consulta->bindParam(":id", $id);
+        $consulta->execute();
+        return $consulta->fetch(PDO::FETCH_OBJ);
     }
 
-    public function guardar(
-        $cantidad,
-        $precio_unitario,
-        $subtotal,
-        $id_pedido,
-        $id_producto
-    ) {
-        $sql = "INSERT INTO detalle_pedido
-                (cantidad, precio_unitario, subtotal, id_pedido, id_producto)
-                VALUES (?, ?, ?, ?, ?)";
-
-        $stmt = $this->connection->prepare($sql);
-
-        return $stmt->execute([
-            $cantidad,
-            $precio_unitario,
-            $subtotal,
-            $id_pedido,
-            $id_producto
-        ]);
-    }
-
-    public function actualizar(
-        $id,
-        $cantidad,
-        $precio_unitario,
-        $subtotal,
-        $id_pedido,
-        $id_producto
-    ) {
-        $sql = "UPDATE detalle_pedido
-                SET cantidad = ?,
-                    precio_unitario = ?,
-                    subtotal = ?,
-                    id_pedido = ?,
-                    id_producto = ?
-                WHERE id_detalle = ?";
-
-        $stmt = $this->connection->prepare($sql);
-
-        return $stmt->execute([
-            $cantidad,
-            $precio_unitario,
-            $subtotal,
-            $id_pedido,
-            $id_producto,
-            $id
-        ]);
+    public function actualizar($id, $id_pedido, $id_producto, $cantidad, $precio_unitario, $subtotal)
+    {
+        try {
+            $sql = "UPDATE detalle_pedido SET
+                    id_pedido = :id_pedido,
+                    id_producto = :id_producto,
+                    cantidad = :cantidad,
+                    precio_unitario = :precio_unitario,
+                    subtotal = :subtotal
+                    WHERE id_detalle = :id";
+            $consulta = $this->connection->prepare($sql);
+            $consulta->bindParam(":id", $id);
+            $consulta->bindParam(":id_pedido", $id_pedido);
+            $consulta->bindParam(":id_producto", $id_producto);
+            $consulta->bindParam(":cantidad", $cantidad);
+            $consulta->bindParam(":precio_unitario", $precio_unitario);
+            $consulta->bindParam(":subtotal", $subtotal);
+            return $consulta->execute();
+        } catch (PDOException $e) {
+            echo "Error al actualizar: " . $e->getMessage();
+        }
     }
 }
-

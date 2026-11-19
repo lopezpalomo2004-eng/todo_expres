@@ -1,43 +1,22 @@
+<h1>Editar Detalle de Pedido</h1>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Editar detalle de pedido</title>
-</head>
-<body>
+<form action="/Todo_Expres/public/actualizar/detallePedido" method="POST">
+    <input type="hidden" name="id_detalle" value="<?= $detallePedido->id_detalle ?>">
 
-    <h1>Editar detalle de pedido</h1>
+    <label>ID Pedido:</label>
+    <input type="number" name="id_pedido" value="<?= $detallePedido->id_pedido ?>" required><br>
 
-    <form action="/Todo_Expres/public/detallePedido/actualizar/<?= $detalle['id_detalle'] ?>" method="POST">
+    <label>ID Producto:</label>
+    <input type="number" name="id_producto" value="<?= $detallePedido->id_producto ?>" required><br>
 
-        <label>Cantidad:</label>
-        <input type="number" name="cantidad" min="1"
-               value="<?= htmlspecialchars($detalle['cantidad']) ?>" required>
-        <br><br>
+    <label>Cantidad:</label>
+    <input type="number" name="cantidad" value="<?= $detallePedido->cantidad ?>" required><br>
 
-        <label>Precio unitario:</label>
-        <input type="number" name="precio_unitario" min="0" step="0.01"
-               value="<?= htmlspecialchars($detalle['precio_unitario']) ?>" required>
-        <br><br>
+    <label>Precio unitario:</label>
+    <input type="number" step="0.01" name="precio_unitario" value="<?= $detallePedido->precio_unitario ?>" required><br>
 
-        <label>ID del pedido:</label>
-        <input type="number" name="id_pedido" min="1"
-               value="<?= htmlspecialchars($detalle['id_pedido']) ?>" required>
-        <br><br>
+    <label>Subtotal:</label>
+    <input type="number" step="0.01" name="subtotal" value="<?= $detallePedido->subtotal ?>" required><br>
 
-        <label>ID del producto:</label>
-        <input type="number" name="id_producto" min="1"
-               value="<?= htmlspecialchars($detalle['id_producto']) ?>" required>
-        <br><br>
-
-        <button type="submit">Actualizar detalle</button>
-
-    </form>
-
-    <br>
-
-    <a href="/Todo_Expres/public/detallePedido">Volver al listado</a>
-
-</body>
-</html>
+    <button type="submit">Actualizar</button>
+</form>
