@@ -21,10 +21,9 @@ class DetallePedido
                 d.id_pedido,
                 p.nombre AS producto
                 FROM detalle_pedido d
-                JOIN producto p ON d.id_producto = p.id_producto";
+                LEFT JOIN producto p ON d.id_producto = p.id_producto";
         $consulta = $this->connection->query($sql);
         return $consulta->fetchAll(PDO::FETCH_ASSOC);
-                    
     }
 
     public function guardar($id_pedido, $id_producto, $cantidad, $precio_unitario, $subtotal)
@@ -73,6 +72,19 @@ class DetallePedido
             return $consulta->execute();
         } catch (PDOException $e) {
             echo "Error al actualizar: " . $e->getMessage();
+        }
+    }
+
+    public function eliminar($id)
+    {
+        try {
+            $sql = "DELETE FROM detalle_pedido WHERE id_detalle = :id";
+            $consulta = $this->connection->prepare($sql);
+            $consulta->bindParam(":id", $id);
+            return $consulta->execute();
+        } catch (PDOException $e) {
+            echo "Error al eliminar: " . $e->getMessage() . "<br>";
+            return false;
         }
     }
 }

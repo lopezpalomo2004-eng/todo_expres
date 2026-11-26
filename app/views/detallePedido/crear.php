@@ -1,19 +1,20 @@
+<h1>Crear Detalle de Pedido</h1>
+
 <form action="/Todo_Expres/public/detallePedido" method="POST">
+    <label>ID Pedido:</label>
+    <input type="number" name="id_pedido" required><br>
 
-    <label>Pedido</label>
-    <input type="text" name="id_pedido">
+    <label>ID Producto:</label>
+    <input type="number" name="id_producto" required><br>
 
-    <label>Producto</label>
-    <input type="text" name="id_producto">
+    <label>Cantidad:</label>
+    <input type="number" name="cantidad" required><br>
 
-    <label>Cantidad</label>
-    <input type="number" name="cantidad">
+    <label>Precio unitario:</label>
+    <input type="number" step="0.01" name="precio_unitario" required><br>
 
-    <label>Precio Unitario</label>
-    <input type="number" name="precio_unitario">
-
-    <label>Subtotal</label>
-    <input type="number" name="subtotal">
+    <label>Subtotal:</label>
+    <input type="number" step="0.01" name="subtotal" required><br>
 
     <button type="submit">Guardar</button>
 </form>

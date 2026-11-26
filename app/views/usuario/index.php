@@ -22,7 +22,14 @@
                 <td><?= $usuario["telefono"] ?></td>
                 <td><?= $usuario["direccion"] ?></td>
                 <td><?= $usuario["rol"] ?></td>
-                <td><a href="/Todo_Expres/public/editar/usuario?id=<?= $usuario['id_usuario'] ?>">Editar</a></td>
+                <td>
+                    <a href="/Todo_Expres/public/editar/usuario?id=<?= $usuario['id_usuario'] ?>">Editar</a>
+                    <form action="/Todo_Expres/public/eliminar/usuario" method="POST" style="display:inline"
+                          onsubmit="return confirm('¿Seguro que quieres eliminar este registro?');">
+                        <input type="hidden" name="id" value="<?= $usuario['id_usuario'] ?>">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
             </tr>
         <?php endforeach; ?>
     </table>

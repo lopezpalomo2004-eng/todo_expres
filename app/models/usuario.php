@@ -12,20 +12,21 @@ class Usuario
     }
 
     public function getAll()
-{
-    $sql = "SELECT
-            u.id_usuario,
-            u.nombre,
-            u.apellido,
-            u.correo,
-            u.telefono,
-            u.direccion,
-            r.nombre_rol AS rol
-            FROM usuario u
-            JOIN rol r ON u.id_rol = r.id_rol";
-    $consulta = $this->connection->query($sql);
-    return $consulta->fetchAll(PDO::FETCH_ASSOC);
-}
+    {
+        $sql = "SELECT
+                u.id_usuario,
+                u.nombre,
+                u.apellido,
+                u.correo,
+                u.telefono,
+                u.direccion,
+                r.nombre_rol AS rol
+                FROM usuario u
+                LEFT JOIN rol r ON u.id_rol = r.id_rol";
+        $consulta = $this->connection->query($sql);
+        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function guardar($nombre, $correo, $contrasena, $id_rol)
     {
         try {
@@ -36,10 +37,9 @@ class Usuario
             $consulta->bindParam(":correo", $correo);
             $consulta->bindParam(":contrasena", $contrasena);
             $consulta->bindParam(":id_rol", $id_rol);
-
             return $consulta->execute();
         } catch (PDOException $e) {
-            echo "Error al guardar el usuario";
+            echo "Error al guardar el usuario: " . $e->getMessage();
         }
     }
 
@@ -61,7 +61,6 @@ class Usuario
                     contrasena=:contrasena,
                     id_rol=:id_rol
                     WHERE id_usuario=:id";
-
             $consulta = $this->connection->prepare($sql);
             $consulta->bindParam(":id", $id);
             $consulta->bindParam(":nombre", $nombre);
@@ -70,7 +69,20 @@ class Usuario
             $consulta->bindParam(":id_rol", $id_rol);
             return $consulta->execute();
         } catch (PDOException $e) {
-            echo "Error al actualizar el usuario";
+            echo "Error al actualizar el usuario: " . $e->getMessage();
+        }
+    }
+
+    public function eliminar($id)
+    {
+        try {
+            $sql = "DELETE FROM usuario WHERE id_usuario = :id";
+            $consulta = $this->connection->prepare($sql);
+            $consulta->bindParam(":id", $id);
+            return $consulta->execute();
+        } catch (PDOException $e) {
+            echo "Error al eliminar: " . $e->getMessage() . "<br>";
+            return false;
         }
     }
 }

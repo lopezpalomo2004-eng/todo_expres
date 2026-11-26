@@ -65,4 +65,27 @@ class usuarioController
             echo "No se puede actualizar el usuario";
         }
     }
+
+    public function eliminar()
+    {
+        $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+
+        $usuario = new Usuario();
+        if ($usuario->eliminar($id)) {
+            echo "Usuario eliminado correctamente";
+        } else {
+            echo "No se puede eliminar el usuario";
+        }
+        $this->index();
+    }
+
+    public function listarjson()
+{
+    header("Content-Type: application/json; charset=utf-8");
+    $usuario = new usuario();
+    $usuarios= $usuario->getAll();
+    $json= json_encode($usuarios, JSON_UNESCAPED_UNICODE);
+
+    echo $json;
+}
 }

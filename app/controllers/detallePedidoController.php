@@ -9,8 +9,9 @@ class detallePedidoController
 
         try {
             $detallePedidos = $detallePedidoModel->getAll();
-        } catch (PDOException) {
-            echo "Se encontraron errores";
+        } catch (PDOException $e) {
+            echo "Error: " . $e->getMessage();
+            $detallePedidos = [];
         }
 
         require_once __DIR__ . "/../views/detallePedido/index.php";
@@ -50,7 +51,7 @@ class detallePedidoController
 
     public function actualizar()
     {
-        $id = filter_input(INPUT_POST, 'id_detalle_pedido', FILTER_VALIDATE_INT);
+        $id = filter_input(INPUT_POST, 'id_detalle', FILTER_VALIDATE_INT);
         $id_pedido = $_POST['id_pedido'];
         $id_producto = $_POST['id_producto'];
         $cantidad = $_POST['cantidad'];
@@ -65,5 +66,18 @@ class detallePedidoController
         } else {
             echo "No se puede actualizar el detalle de pedido";
         }
+    }
+
+    public function eliminar()
+    {
+        $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+
+        $detallePedido = new DetallePedido();
+        if ($detallePedido->eliminar($id)) {
+            echo "Detalle de pedido eliminado correctamente";
+        } else {
+            echo "No se puede eliminar el detalle de pedido";
+        }
+        $this->index();
     }
 }

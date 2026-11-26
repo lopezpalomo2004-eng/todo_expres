@@ -1,5 +1,6 @@
-
 <?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 
 require_once __DIR__ . "/../app/controllers/rolController.php";
 require_once __DIR__ . "/../app/controllers/usuarioController.php";
@@ -15,230 +16,192 @@ $method = $_SERVER['REQUEST_METHOD'];
 $uri = $_SERVER['REQUEST_URI'];
 $ruta = parse_url($uri, PHP_URL_PATH);
 
-?>
-
-<a href="/Todo_Expres/public/rol">Roles</a>
-<a href="/Todo_Expres/public/usuario">Usuarios</a>
-<a href="/Todo_Expres/public/categoria">Categorias</a>
-<a href="/Todo_Expres/public/proveedor">Proveedores</a>
-<a href="/Todo_Expres/public/producto">Productos</a>
-<a href="/Todo_Expres/public/pedido">Pedidos</a>
-<a href="/Todo_Expres/public/detallePedido">Detalles de pedido</a>
-<a href="/Todo_Expres/public/envio">Envios</a>
-<a href="/Todo_Expres/public/pago">Pagos</a>
-
-<br>
-
-<a href="/Todo_Expres/public/crear/rol">Crear Rol</a>
-<a href="/Todo_Expres/public/crear/usuario">Crear Usuario</a>
-<a href="/Todo_Expres/public/crear/categoria">Crear Categoria</a>
-<a href="/Todo_Expres/public/crear/proveedor">Crear Proveedor</a>
-<a href="/Todo_Expres/public/crear/producto">Crear Producto</a>
-<a href="/Todo_Expres/public/crear/pedido">Crear Pedido</a>
-<a href="/Todo_Expres/public/crear/detallePedido">Crear Detalle de pedido</a>
-<a href="/Todo_Expres/public/crear/envio">Crear Envio</a>
-<a href="/Todo_Expres/public/crear/pago">Crear Pago</a>
-
-<hr>
-
-<?php
 //ROL
-if ($method === 'GET' && $uri === '/Todo_Expres/public/rol') {
-    $RolController = new rolController();
-    $RolController->index();
+if ($method === 'GET' && $ruta === '/Todo_Expres/public/rol') {
+    (new rolController())->index();
 }
-elseif ($method === 'POST' && $uri === '/Todo_Expres/public/rol') {
-    $RolController = new rolController();
-    $RolController->guardar();
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/rol') {
+    (new rolController())->guardar();
 }
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/crear/rol') {
-    $RolController = new rolController();
-    $RolController->crear();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/crear/rol') {
+    (new rolController())->crear();
 }
 elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/editar/rol') {
-    $RolController = new rolController();
-    $RolController->editar();
+    (new rolController())->editar();
 }
 elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/actualizar/rol') {
-    $RolController = new rolController();
-    $RolController->actualizar();
+    (new rolController())->actualizar();
+}
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/eliminar/rol') {
+    (new rolController())->eliminar();
 }
 
 //USUARIO
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/usuario') {
-    $UsuarioController = new usuarioController();
-    $UsuarioController->index();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/usuario') {
+    (new usuarioController())->index();
 }
-elseif ($method === 'POST' && $uri === '/Todo_Expres/public/usuario') {
-    $UsuarioController = new usuarioController();
-    $UsuarioController->guardar();
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/usuario') {
+    (new usuarioController())->guardar();
 }
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/crear/usuario') {
-    $UsuarioController = new usuarioController();
-    $UsuarioController->crear();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/crear/usuario') {
+    (new usuarioController())->crear();
 }
 elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/editar/usuario') {
-    $UsuarioController = new usuarioController();
-    $UsuarioController->editar();
+    (new usuarioController())->editar();
 }
 elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/actualizar/usuario') {
-    $UsuarioController = new usuarioController();
-    $UsuarioController->actualizar();
+    (new usuarioController())->actualizar();
+}
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/eliminar/usuario') {
+    (new usuarioController())->eliminar();
+}
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/api/usuario') {
+    (new usuarioController())->listarjson();
 }
 
 //CATEGORIA
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/categoria') {
-    $CategoriaController = new categoriaController();
-    $CategoriaController->index();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/categoria') {
+    (new categoriaController())->index();
 }
-elseif ($method === 'POST' && $uri === '/Todo_Expres/public/categoria') {
-    $CategoriaController = new categoriaController();
-    $CategoriaController->guardar();
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/categoria') {
+    (new categoriaController())->guardar();
 }
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/crear/categoria') {
-    $CategoriaController = new categoriaController();
-    $CategoriaController->crear();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/crear/categoria') {
+    (new categoriaController())->crear();
 }
 elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/editar/categoria') {
-    $CategoriaController = new categoriaController();
-    $CategoriaController->editar();
+    (new categoriaController())->editar();
 }
 elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/actualizar/categoria') {
-    $CategoriaController = new categoriaController();
-    $CategoriaController->actualizar();
+    (new categoriaController())->actualizar();
+}
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/eliminar/categoria') {
+    (new categoriaController())->eliminar();
 }
 
 //PROVEEDOR
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/proveedor') {
-    $ProveedorController = new proveedorController();
-    $ProveedorController->index();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/proveedor') {
+    (new proveedorController())->index();
 }
-elseif ($method === 'POST' && $uri === '/Todo_Expres/public/proveedor') {
-    $ProveedorController = new proveedorController();
-    $ProveedorController->guardar();
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/proveedor') {
+    (new proveedorController())->guardar();
 }
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/crear/proveedor') {
-    $ProveedorController = new proveedorController();
-    $ProveedorController->crear();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/crear/proveedor') {
+    (new proveedorController())->crear();
 }
 elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/editar/proveedor') {
-    $ProveedorController = new proveedorController();
-    $ProveedorController->editar();
+    (new proveedorController())->editar();
 }
 elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/actualizar/proveedor') {
-    $ProveedorController = new proveedorController();
-    $ProveedorController->actualizar();
+    (new proveedorController())->actualizar();
+}
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/eliminar/proveedor') {
+    (new proveedorController())->eliminar();
 }
 
 //PRODUCTO
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/producto') {
-    $ProductoController = new productoController();
-    $ProductoController->index();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/producto') {
+    (new productoController())->index();
 }
-elseif ($method === 'POST' && $uri === '/Todo_Expres/public/producto') {
-    $ProductoController = new productoController();
-    $ProductoController->guardar();
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/producto') {
+    (new productoController())->guardar();
 }
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/crear/producto') {
-    $ProductoController = new productoController();
-    $ProductoController->crear();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/crear/producto') {
+    (new productoController())->crear();
 }
 elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/editar/producto') {
-    $ProductoController = new productoController();
-    $ProductoController->editar();
+    (new productoController())->editar();
 }
 elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/actualizar/producto') {
-    $ProductoController = new productoController();
-    $ProductoController->actualizar();
+    (new productoController())->actualizar();
+}
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/eliminar/producto') {
+    (new productoController())->eliminar();
 }
 
 //PEDIDO
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/pedido') {
-    $PedidoController = new pedidoController();
-    $PedidoController->index();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/pedido') {
+    (new pedidoController())->index();
 }
-elseif ($method === 'POST' && $uri === '/Todo_Expres/public/pedido') {
-    $PedidoController = new pedidoController();
-    $PedidoController->guardar();
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/pedido') {
+    (new pedidoController())->guardar();
 }
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/crear/pedido') {
-    $PedidoController = new pedidoController();
-    $PedidoController->crear();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/crear/pedido') {
+    (new pedidoController())->crear();
 }
 elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/editar/pedido') {
-    $PedidoController = new pedidoController();
-    $PedidoController->editar();
+    (new pedidoController())->editar();
 }
 elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/actualizar/pedido') {
-    $PedidoController = new pedidoController();
-    $PedidoController->actualizar();
+    (new pedidoController())->actualizar();
+}
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/eliminar/pedido') {
+    (new pedidoController())->eliminar();
 }
 
 //DETALLE PEDIDO
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/detallePedido') {
-    $DetallePedidoController = new detallePedidoController();
-    $DetallePedidoController->index();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/detallePedido') {
+    (new detallePedidoController())->index();
 }
-elseif ($method === 'POST' && $uri === '/Todo_Expres/public/detallePedido') {
-    $DetallePedidoController = new detallePedidoController();
-    $DetallePedidoController->guardar();
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/detallePedido') {
+    (new detallePedidoController())->guardar();
 }
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/crear/detallePedido') {
-    $DetallePedidoController = new detallePedidoController();
-    $DetallePedidoController->crear();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/crear/detallePedido') {
+    (new detallePedidoController())->crear();
 }
 elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/editar/detallePedido') {
-    $DetallePedidoController = new detallePedidoController();
-    $DetallePedidoController->editar();
+    (new detallePedidoController())->editar();
 }
 elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/actualizar/detallePedido') {
-    $DetallePedidoController = new detallePedidoController();
-    $DetallePedidoController->actualizar();
+    (new detallePedidoController())->actualizar();
+}
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/eliminar/detallePedido') {
+    (new detallePedidoController())->eliminar();
 }
 
 //ENVIO
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/envio') {
-    $EnvioController = new envioController();
-    $EnvioController->index();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/envio') {
+    (new envioController())->index();
 }
-elseif ($method === 'POST' && $uri === '/Todo_Expres/public/envio') {
-    $EnvioController = new envioController();
-    $EnvioController->guardar();
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/envio') {
+    (new envioController())->guardar();
 }
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/crear/envio') {
-    $EnvioController = new envioController();
-    $EnvioController->crear();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/crear/envio') {
+    (new envioController())->crear();
 }
 elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/editar/envio') {
-    $EnvioController = new envioController();
-    $EnvioController->editar();
+    (new envioController())->editar();
 }
 elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/actualizar/envio') {
-    $EnvioController = new envioController();
-    $EnvioController->actualizar();
+    (new envioController())->actualizar();
+}
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/eliminar/envio') {
+    (new envioController())->eliminar();
 }
 
 //PAGO
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/pago') {
-    $PagoController = new pagoController();
-    $PagoController->index();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/pago') {
+    (new pagoController())->index();
 }
-elseif ($method === 'POST' && $uri === '/Todo_Expres/public/pago') {
-    $PagoController = new pagoController();
-    $PagoController->guardar();
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/pago') {
+    (new pagoController())->guardar();
 }
-elseif ($method === 'GET' && $uri === '/Todo_Expres/public/crear/pago') {
-    $PagoController = new pagoController();
-    $PagoController->crear();
+elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/crear/pago') {
+    (new pagoController())->crear();
 }
 elseif ($method === 'GET' && $ruta === '/Todo_Expres/public/editar/pago') {
-    $PagoController = new pagoController();
-    $PagoController->editar();
+    (new pagoController())->editar();
 }
 elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/actualizar/pago') {
-    $PagoController = new pagoController();
-    $PagoController->actualizar();
+    (new pagoController())->actualizar();
 }
-
-
-
+elseif ($method === 'POST' && $ruta === '/Todo_Expres/public/eliminar/pago') {
+    (new pagoController())->eliminar();
+}
+else {
+    http_response_code(404);
+    echo "Ruta no encontrada.<br>";
+    echo "Método: " . $method . "<br>";
+    echo "Ruta recibida: " . $ruta;
+}
+?>
